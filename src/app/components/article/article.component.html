@@ -1,0 +1,59 @@
+<div class="article-page-container">
+  <div class="header">
+    <h1>Article Page</h1>
+  </div>
+
+  <div class="article-content" *ngIf="article$ | async as article">
+    <mat-card class="article-card">
+      <div class="article-image-container">
+        <img 
+          *ngIf="article.image_url" 
+          [src]="article.image_url" 
+          [alt]="article.title"
+          class="article-image"
+          (error)="$event.target.style.display='none'">
+        <div *ngIf="!article.image_url" class="no-image">
+          <span>🖼️</span>
+        </div>
+      </div>
+
+      <mat-card-content class="article-body">
+        <h2 class="article-title">
+          {{ article.title }}
+        </h2>
+        
+        <div class="article-meta">
+          <span class="publish-date">
+            {{ article.published_at | date:'MMMM d, y' }}
+          </span>
+          <span class="news-site">
+            {{ article.news_site }}
+          </span>
+        </div>
+        
+        <div class="article-text">
+          {{ article.summary }}
+        </div>
+        
+        <div class="article-actions">
+          <a [href]="article.url" target="_blank" class="external-link">
+            <span>🔗</span>
+            Read full article
+          </a>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <div class="back-link">
+      <button mat-button (click)="goBack()" class="back-button">
+        <span>←</span>
+        Back to homepage
+      </button>
+    </div>
+  </div>
+
+  <div class="loading-container" *ngIf="!(article$ | async)">
+    <mat-spinner diameter="50"></mat-spinner>
+    <p>Loading article...</p>
+  </div>
+</div>
