@@ -1,63 +1,105 @@
-<<<<<<< HEAD
-# Space-News
-=======
-# TheNewsToday
+# Space News
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.2.
+A modern Angular Single-Page Application (SPA) with search, pagination, article details, and a clean dark design. Built with Angular Material, SCSS, and RxJS. State is managed in a lightweight way using BehaviorSubjects.
 
-## Development server
+## Demo (local)
+- Dev server (default): `http://localhost:4200` (the port may change if 4200 is busy)
 
-To start a local development server, run:
+## Features
+- Keyword search with highlighted matches (title/summary; title has higher priority)
+- Article cards (summary trimmed, click to open details)
+- Pagination via "Show More Articles" (fetches +20 each time)
+- Article details page (title, date, source, link to original)
+- Clean dark theme with smooth header-to-content transition
+- Material UI components (cards, inputs, buttons, spinner)
+- SCSS preprocessor for styles
 
+## Tech Stack
+- Angular 20 (standalone components)
+- Angular Material (MatCard, MatInput, MatButton, MatProgressSpinner)
+- SCSS (nesting, responsive design, effects)
+- RxJS (map, switchMap, catchError, BehaviorSubject)
+- Angular Router (lazy-loaded components)
+
+## API
+Spaceflight News API v4: `https://api.spaceflightnewsapi.net/v4/articles`
+- List: `GET /v4/articles?limit=20&offset=0`
+- Params: `limit`, `offset`, `search`, `news_site`
+- Response: `{ count, next, previous, results: Article[] }`
+
+## State Management (example)
+State is managed in `NewsService` via BehaviorSubjects:
+- `articlesSubject: BehaviorSubject<Article[]>` — all loaded articles
+- `filteredArticlesSubject: BehaviorSubject<FilteredArticle[]>` — filtered list
+- `loadingSubject: BehaviorSubject<boolean>` — loading flag
+- `searchQuerySubject: BehaviorSubject<string>` — current query
+
+Key RxJS operators:
+- `map` — extract/transform API responses
+- `switchMap` — get article by route param on the details page
+- `catchError` — error handling with safe fallbacks
+
+## Material UI
+Used modules:
+- `MatCardModule` — article cards
+- `MatInputModule` — search input
+- `MatButtonModule` — buttons (e.g., Show More Articles)
+- `MatProgressSpinnerModule` — loading spinner
+
+## Styles (SCSS)
+- Component styles are written in `.scss`
+- Dark theme with glassmorphism (blurred translucent cards)
+- Responsive grid for cards
+- Smooth decorative wave transition beneath the header
+
+## Architecture
+```
+src/app/
+  components/
+    home/        # Home: list, search, pagination
+    article/     # Article details page
+  services/
+    news.service.ts    # API + state (BehaviorSubject)
+  models/
+    article.model.ts   # API types
+  app.routes.ts        # Routes (standalone, lazy load)
+  app.config.ts        # Providers (router, http, animations)
+```
+
+## Getting Started
+1) Install dependencies
+```bash
+npm ci
+```
+2) Run the dev server
 ```bash
 ng serve
 ```
-
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
+3) Open in your browser
+```
+http://localhost:4200
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## NPM Scripts
+- `npm start` → `ng serve`
+- `npm run build` → `ng build`
+- `npm test` → `ng test`
 
-```bash
-ng generate --help
-```
+## Development Notes
+- By default, 20 items are fetched per page. "Show More Articles" increases `offset` and appends items to the list
+- Search resets `offset` and applies filtering to already loaded articles, prioritizing matches in the title
+- Highlighting is done by inserting `<mark>` on matched tokens
 
-## Building
+## The Requirements Checklist
+- CSS preprocessors: SCSS — ✓
+- Material UI: Angular Material — ✓
+- State management example: BehaviorSubject in `NewsService` — ✓
+- RxJS example: `map`/`switchMap`/`catchError` + reactive route data — ✓
 
-To build the project run:
+---
 
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
->>>>>>> master
+# Changelog
+- Dark theme, header wave, unused code cleanup
+- Pagination with “Show More Articles”
+- Search with highlighting and title priority
+- Standalone lazy-loaded components
