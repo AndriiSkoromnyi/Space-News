@@ -6,14 +6,13 @@
   <div class="article-content" *ngIf="article$ | async as article">
     <mat-card class="article-card">
       <div class="article-image-container">
-        <img 
-          *ngIf="article.image_url" 
-          [src]="article.image_url" 
+        <img
+          *ngIf="article.image_url"
+          [src]="article.image_url"
           [alt]="article.title"
           class="article-image"
           (error)="$event.target.style.display='none'">
         <div *ngIf="!article.image_url" class="no-image">
-          <span>🖼️</span>
         </div>
       </div>
 
@@ -21,7 +20,7 @@
         <h2 class="article-title">
           {{ article.title }}
         </h2>
-        
+
         <div class="article-meta">
           <span class="publish-date">
             {{ article.published_at | date:'MMMM d, y' }}
@@ -30,11 +29,11 @@
             {{ article.news_site }}
           </span>
         </div>
-        
+
         <div class="article-text">
           {{ article.summary }}
         </div>
-        
+
         <div class="article-actions">
           <a [href]="article.url" target="_blank" class="external-link">
             <span>🔗</span>
